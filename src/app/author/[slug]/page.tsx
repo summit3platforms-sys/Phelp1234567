@@ -130,9 +130,9 @@ export default async function AuthorPage({ params }: PageParams) {
                 </a>
               )}
               {(author as any).credentialsUrl && (
-                <a href={(author as any).credentialsUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.85rem', color: '#059669', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                  🏅 Credentials
-                </a>
+                <Link href={`/about#${author.slug}`} style={{ fontSize: '0.85rem', color: '#059669', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                  🏅 Editorial Profile
+                </Link>
               )}
             </div>
           )}

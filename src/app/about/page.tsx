@@ -160,7 +160,7 @@ export default async function AboutPage() {
       <h2 style={headingStyle}>Meet Our Team</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
         {authors.map((member) => (
-          <Link href={`/author/${member.slug}`} key={member.id} style={{ textDecoration: 'none' }}>
+          <Link href={`/author/${member.slug}`} key={member.id} id={member.slug} style={{ textDecoration: 'none' }}>
             <div style={{ padding: '1.25rem', border: '1px solid var(--border-color)', borderRadius: '8px', background: '#f8fafc', transition: 'box-shadow 0.15s', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
               {member.image ? (
                 <img

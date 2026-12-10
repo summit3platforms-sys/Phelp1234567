@@ -121,10 +121,7 @@ export default function RootLayout({
                   "contactType": "Customer Support",
                   "email": "info@libertyprinterfix.com",
                   "availableLanguage": ["English"]
-                },
-                "sameAs": [
-                  "https://twitter.com/libertyprinterfix"
-                ]
+                }
               },
               {
                 "@type": "WebSite",
