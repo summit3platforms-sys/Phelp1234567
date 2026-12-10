@@ -64,14 +64,8 @@ export default function EeatBox({
           <path d="m9 12 2 2 4-4" />
         </svg>
         <p style={{ margin: 0, fontSize: '0.95rem', color: '#334155', lineHeight: '1.5' }}>
-          <strong>About This Guide:</strong> This guide is based on real-world printer troubleshooting experience and is regularly reviewed for accuracy.
+          <strong>About This Guide:</strong> Compiled from manufacturer documentation, service specifications, and standard diagnostic workflows, and reviewed periodically for technical accuracy.
         </p>
-      </div>
-      
-      {/* Lab Tested Badge */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem', background: '#dcfce7', padding: '0.5rem 0.75rem', borderRadius: '4px', width: 'fit-content' }}>
-        <span style={{ fontSize: '1.1rem' }}>🔬</span>
-        <span style={{ fontSize: '0.85rem', color: '#166534', fontWeight: 'bold' }}>First-Hand Experience: Tested in our hardware lab.</span>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>

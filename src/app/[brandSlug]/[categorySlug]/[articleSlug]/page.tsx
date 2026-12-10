@@ -8,10 +8,7 @@ import LeadCaptureForm from "@/components/LeadCaptureForm";
 import FeedbackWidget from "@/components/FeedbackWidget";
 import EeatBox from "@/components/EeatBox";
 import QuickAnswerBox from "@/components/QuickAnswerBox";
-import FieldBenchmarkBox from "@/components/FieldBenchmarkBox";
-import DiagnosticDecisionTree from "@/components/DiagnosticDecisionTree";
 import { getBrandEntity } from "@/lib/brandEntities";
-import { getArticleBenchmark } from "@/lib/benchmarkMetrics";
 import { getArticleEffectiveDates } from "@/lib/article-date";
 
 export const revalidate = 3600; // ISR: regenerate at most once per hour
@@ -316,20 +313,6 @@ export default async function ArticlePage({ params }: PageParams) {
   const wordCount = article.wordCount || 300;
   const readingTime = Math.ceil(wordCount / 200);
 
-  // Dynamic technician benchmark telemetry
-  const benchmark = getArticleBenchmark({
-    slug: article.slug,
-    title: article.title,
-    categorySlug: article.category?.slug,
-    categoryName: article.category?.name,
-    brandName: article.brand?.name,
-    printerModel: article.printerModel,
-    errorCode: article.errorCode,
-    difficultyLevel: article.difficultyLevel,
-    timeToFix: article.timeToFix,
-    wordCount: article.wordCount,
-  });
-
   // Add IDs to Headings and Extract TOC
   const { newHtml: processedContent, toc } = addHeadingIdsAndExtractToc(article.content);
 
@@ -371,7 +354,6 @@ export default async function ArticlePage({ params }: PageParams) {
       "datePublished": articleDates.publishedDate.toISOString(),
       "dateModified": articleDates.modifiedDate.toISOString(),
       "proficiencyLevel": article.difficultyLevel || "Intermediate",
-      "dependencies": "Standard tools, 99% isopropyl alcohol, lint-free cloth, screwdriver",
       "about": {
         "@type": "Thing",
         "name": article.printerModel || `${article.brand?.name || 'Printer'} Hardware`,
@@ -445,16 +427,7 @@ export default async function ArticlePage({ params }: PageParams) {
         "@type": "HowTo",
         "name": `How to Fix: ${article.title}`,
         "description": article.metaDescription || article.excerpt || `Step-by-step diagnostic and repair instructions for ${article.title}.`,
-        "totalTime": `PT${(article.timeToFix && article.timeToFix !== '15 minutes' ? article.timeToFix : benchmark.benchTime).replace(/[^0-9]/g, '') || '15'}M`,
-        "tool": [
-          { "@type": "HowToTool", "name": "99% Anhydrous Isopropyl Alcohol" },
-          { "@type": "HowToTool", "name": "Lint-Free Microfiber Cleaning Swabs" },
-          { "@type": "HowToTool", "name": "Precision Phillips Screwdriver" }
-        ],
-        "supply": [
-          { "@type": "HowToSupply", "name": "Clean Distilled Water" },
-          { "@type": "HowToSupply", "name": "Compatible OEM Replacement Part / Ink" }
-        ],
+        "totalTime": `PT${(article.timeToFix || '15').replace(/[^0-9]/g, '') || '15'}M`,
         "step": steps
       });
     }
@@ -676,31 +649,18 @@ export default async function ArticlePage({ params }: PageParams) {
               errorCode={article.errorCode}
               summary={article.metaDescription || article.excerpt}
               quickSteps={quickStepsList}
-              timeToFix={article.timeToFix && article.timeToFix !== '15 minutes' ? article.timeToFix : benchmark.benchTime}
-              difficulty={article.difficultyLevel || benchmark.difficulty}
+              timeToFix={article.timeToFix || '10-15 mins'}
+              difficulty={article.difficultyLevel || 'Intermediate'}
             />
 
             <EeatBox 
               author={article.author}
               reviewer={article.reviewer}
               reviewedAt={article.reviewedAt}
-              difficultyLevel={article.difficultyLevel || benchmark.difficulty}
-              timeToFix={article.timeToFix && article.timeToFix !== '15 minutes' ? article.timeToFix : benchmark.benchTime}
+              difficultyLevel={article.difficultyLevel || 'Intermediate'}
+              timeToFix={article.timeToFix || '10-15 mins'}
               brandName={article.brand?.name || null}
               printerModel={article.printerModel}
-              wordCount={article.wordCount}
-            />
-
-            <FieldBenchmarkBox
-              slug={article.slug}
-              title={article.title}
-              categorySlug={article.category?.slug}
-              categoryName={article.category?.name}
-              brandName={article.brand?.name}
-              printerModel={article.printerModel}
-              errorCode={article.errorCode}
-              difficulty={article.difficultyLevel}
-              timeToFix={article.timeToFix}
               wordCount={article.wordCount}
             />
 
@@ -736,13 +696,6 @@ export default async function ArticlePage({ params }: PageParams) {
                 </ul>
               </div>
             )}
-
-            {/* Diagnostic Decision Tree for GEO & AI Answer Extraction */}
-            <DiagnosticDecisionTree
-              title={article.title}
-              brandName={article.brand?.name}
-              errorCode={article.errorCode}
-            />
 
             {/* Featured SEO Snippet Box */}
             {article.featuredSnippet && (
