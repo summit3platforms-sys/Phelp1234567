@@ -361,7 +361,7 @@ export default async function ArticlePage({ params }: PageParams) {
       },
       "speakable": {
         "@type": "SpeakableSpecification",
-        "cssSelector": [".featured-snippet-text", ".eeat-box", ".quick-answer-box"]
+        "cssSelector": [".quick-answer-box", ".eeat-box"]
       },
       ...(article.author ? {
         "author": {
@@ -647,7 +647,7 @@ export default async function ArticlePage({ params }: PageParams) {
               title={article.title}
               brandName={article.brand?.name}
               errorCode={article.errorCode}
-              summary={article.metaDescription || article.excerpt}
+              summary={article.featuredSnippet || article.metaDescription || article.excerpt}
               quickSteps={quickStepsList}
               timeToFix={article.timeToFix || '10-15 mins'}
               difficulty={article.difficultyLevel || 'Intermediate'}
@@ -694,14 +694,6 @@ export default async function ArticlePage({ params }: PageParams) {
                     </li>
                   ))}
                 </ul>
-              </div>
-            )}
-
-            {/* Featured SEO Snippet Box */}
-            {article.featuredSnippet && (
-              <div className="featured-snippet-box">
-                <div className="featured-snippet-title">Quick Answer Summary</div>
-                <p className="featured-snippet-text">{article.featuredSnippet}</p>
               </div>
             )}
 
@@ -783,6 +775,60 @@ export default async function ArticlePage({ params }: PageParams) {
             <FeedbackWidget />
 
           </article>
+
+          {/* Official Manufacturer Reference Box (Outbound OEM Citation for E-E-A-T) */}
+          {brandEntity?.officialUrl && (
+            <div
+              style={{
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                borderRadius: '10px',
+                padding: '1.25rem 1.5rem',
+                marginTop: '1.75rem',
+                marginBottom: '1.5rem',
+              }}
+            >
+              <h3 style={{ margin: '0 0 0.45rem 0', fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                Official {article.brand?.name} Drivers, Manuals &amp; Warranty Support
+              </h3>
+              <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: '#475569', lineHeight: '1.55' }}>
+                For official firmware packages, signed OS drivers, service manuals, or hardware warranty claims, always refer directly to {brandEntity.name}:
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
+                <a
+                  href={brandEntity.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: '#0369a1',
+                    fontWeight: 600,
+                    fontSize: '0.9rem',
+                    textDecoration: 'underline',
+                  }}
+                >
+                  Visit Official {brandEntity.name} Website ↗
+                </a>
+                {brandEntity.wikipediaUrl && (
+                  <a
+                    href={brandEntity.wikipediaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: '#475569',
+                      fontWeight: 500,
+                      fontSize: '0.85rem',
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    Hardware Reference (Wikipedia) ↗
+                  </a>
+                )}
+              </div>
+              <p style={{ margin: '0.65rem 0 0 0', fontSize: '0.78rem', color: '#64748b' }}>
+                Liberty Printer Fix is an independent troubleshooting publication and is not affiliated with or endorsed by {brandEntity.name}.
+              </p>
+            </div>
+          )}
 
           {/* Author Biography Box below Article */}
           {article.author && (

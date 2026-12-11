@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
 import Image from "next/image";
+import { getBrandEntity } from "@/lib/brandEntities";
 
 export const revalidate = 3600; // ISR: regenerate at most once per hour
 
@@ -71,6 +72,7 @@ export default async function BrandPage({ params }: PageParams) {
   });
 
   const categories = Array.from(categoriesMap.values());
+  const brandEntity = getBrandEntity(brand.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -118,6 +120,14 @@ export default async function BrandPage({ params }: PageParams) {
         <p style={{ fontSize: '1.15rem', color: 'var(--text-muted)', lineHeight: '1.6' }}>
           {brand.description || `Troubleshooting guides, error codes, and step-by-step solutions for ${brand.name} printers.`}
         </p>
+        {brandEntity?.officialUrl && (
+          <p style={{ fontSize: '0.88rem', color: '#64748b', marginTop: '0.65rem' }}>
+            Independent reference guides — for official OEM downloads and warranty service, visit{' '}
+            <a href={brandEntity.officialUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#0369a1', fontWeight: 600, textDecoration: 'underline' }}>
+              {brandEntity.name} ↗
+            </a>.
+          </p>
+        )}
       </div>
 
       {categories.length === 0 ? (

@@ -46,7 +46,9 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   
   return {
     title: `${brand.name} Printer ${category.name} - Troubleshooting Guides`,
-    description: `Resolve ${brand.name} printer issues related to ${category.name.toLowerCase()}. Find step-by-step guides, error code solutions, and help.`,
+    description: category.description
+      ? `${brand.name} ${category.name}: ${category.description}`
+      : `Resolve ${brand.name} printer issues related to ${category.name.toLowerCase()}. Find step-by-step guides, error code solutions, and help.`,
     alternates: { canonical: `https://libertyprinterfix.com/${brand.slug}/${category.slug}` },
   };
 }
@@ -130,7 +132,9 @@ export default async function BrandCategoryPage({ params }: PageParams) {
           {brand.name} Printer: {category.name}
         </h1>
         <p style={{ fontSize: '1.15rem', color: 'var(--text-muted)', lineHeight: '1.6' }}>
-          Browse all troubleshooting articles and solutions for {brand.name} printers under the {category.name.toLowerCase()} category.
+          {category.description
+            ? `${category.description} Browse our ${brand.name} troubleshooting guides below.`
+            : `Browse all troubleshooting articles and solutions for ${brand.name} printers under the ${category.name.toLowerCase()} category.`}
         </p>
       </div>
 
